@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import * as SplashScreen from 'expo-splash-screen';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { StatusBar } from 'expo-status-bar';
@@ -23,6 +25,8 @@ export type RootStackParamList = {
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
+SplashScreen.preventAutoHideAsync();
+
 export default function App() {
   useWifiAlert();
   const [fontsLoaded] = useFonts({
@@ -33,7 +37,11 @@ export default function App() {
     Nunito_900Black,
   });
 
-  // Splash screen stays up until fonts are in, so nothing renders in the wrong font.
+  // Keep the splash up until fonts are in, so nothing flashes in the wrong font.
+  useEffect(() => {
+    if (fontsLoaded) SplashScreen.hideAsync();
+  }, [fontsLoaded]);
+
   if (!fontsLoaded) return null;
 
   return (
