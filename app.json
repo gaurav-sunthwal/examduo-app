@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "examduo-app",
+    "name": "ExamDuo",
     "slug": "examduo-app",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -16,10 +16,14 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "ai.examduo.internapp"
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-font"
+    ]
   }
 }
