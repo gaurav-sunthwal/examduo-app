@@ -15,6 +15,10 @@ const tabs = {
   Profile: { Icon: UserRound, size: 24, stroke: 1.4 },
 };
 
+// Real blur on iOS. Android's BlurView only draws a faint tint without blurring,
+// so there a near-solid white reads closer to the Figma glass.
+const Bar = Platform.OS === 'ios' ? BlurView : View;
+
 // Floating glass bar from the Figma nav-bar component.
 export default function TabBar({ state, navigation }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
@@ -23,7 +27,7 @@ export default function TabBar({ state, navigation }: BottomTabBarProps) {
   const bottom = Platform.OS === 'ios' ? 7 : insets.bottom + 7;
 
   return (
-    <BlurView intensity={30} tint="light" style={[styles.bar, { bottom }]}>
+    <Bar intensity={30} tint="light" style={[styles.bar, { bottom }]}>
       {state.routes.map((route, index) => {
         const focused = state.index === index;
         const { Icon, size, stroke } = tabs[route.name as keyof typeof tabs];
@@ -43,11 +47,13 @@ export default function TabBar({ state, navigation }: BottomTabBarProps) {
             <View style={[styles.iconBox, focused && styles.iconBoxOn]}>
               <Icon size={size} color={tint} strokeWidth={stroke} absoluteStrokeWidth />
             </View>
-            <Text style={[styles.label, { color: tint }]}>{route.name}</Text>
+            <Text style={[styles.label, { color: tint }]} numberOfLines={1}>
+              {route.name}
+            </Text>
           </Pressable>
         );
       })}
-    </BlurView>
+    </Bar>
   );
 }
 
@@ -59,20 +65,20 @@ const styles = StyleSheet.create({
     height: 80,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    gap: 20,
-    paddingHorizontal: 14,
+    // Equal slots instead of Figma's fixed 20pt gaps, so all five fit on narrow phones too.
+    paddingHorizontal: 8,
     borderRadius: 16,
     overflow: 'hidden',
-    backgroundColor: 'rgba(255,255,255,0.8)',
+    backgroundColor: Platform.OS === 'ios' ? 'rgba(255,255,255,0.8)' : 'rgba(255,255,255,0.97)',
     // Figma strokes this with a light-to-dark grey gradient, top to bottom.
     borderWidth: 1,
     borderColor: '#DEDEDE',
     borderTopColor: '#EDEDED',
     borderBottomColor: '#CCCCCC',
   },
-  item: { alignItems: 'center', gap: 4 },
+  item: { flex: 1, alignItems: 'center', gap: 4 },
   iconBox: { width: 42, height: 42, alignItems: 'center', justifyContent: 'center', borderRadius: 8 },
   iconBoxOn: { backgroundColor: '#CCEFFF' },
-  label: { fontFamily: fonts.bold, fontSize: 12, lineHeight: 12 },
+  // Fixed width lets "My Courses" overhang its slot a little on 360dp phones instead of truncating.
+  label: { width: 76, textAlign: 'center', fontFamily: fonts.bold, fontSize: 12, lineHeight: 12 },
 });
