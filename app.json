@@ -24,6 +24,12 @@
     },
     "plugins": [
       "expo-font"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "239fa867-6513-451b-97a5-9f317b28382b"
+      }
+    },
+    "owner": "gaurav_sunthwal"
   }
 }
