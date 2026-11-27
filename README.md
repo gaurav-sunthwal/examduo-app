@@ -1,5 +1,7 @@
 # ExamDuo – App Developer Intern Task
 
+**Download APK:** [ExamDuo.apk (v1.0.0)](https://github.com/gaurav-sunthwal/examduo-app/releases/download/v1.0.0/ExamDuo.apk)
+
 React Native (Expo, TypeScript) Android app with:
 
 1. **Home tab** rebuilt from the Figma file – Nunito font, Lucide icons and image assets exported from Figma.
